@@ -1,0 +1,491 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ThemeToggle from '../components/ui/ThemeToggle.astro';
+
+const colorGroups = [
+  {
+    title: 'الألوان الأساسية',
+    titleEn: 'Core palette',
+    items: [
+      { name: 'Deep Teal', token: '--teal-800', value: '#103B3A', use: 'النص الأساسي، العناوين، الخلفيات الداكنة' },
+      { name: 'Teal', token: '--teal-600', value: '#205653', use: 'الزر الأساسي، العناصر الثانوية' },
+      { name: 'Terracotta', token: '--terracotta-500', value: '#E07A4F', use: 'اللون المميز، الحالات النشطة' },
+      { name: 'Sage', token: '--sage-500', value: '#C8D6CA', use: 'الحدود، الأسطح الثانوية' },
+      { name: 'Cream', token: '--cream-100', value: '#F4F0E8', use: 'خلفية الوضع الفاتح' },
+    ],
+  },
+];
+
+const lightTokens = [
+  { name: 'canvas', value: '#F4F0E8', role: 'خلفية الصفحة' },
+  { name: 'surface', value: '#FBF8F3', role: 'البطاقات' },
+  { name: 'surface-sunken', value: '#ECE6D9', role: 'خلفيات مغمورة' },
+  { name: 'ink', value: '#103B3A', role: 'النص — 10.8:1' },
+  { name: 'ink-muted', value: '#466A66', role: 'نص ثانوي — 5.3:1' },
+  { name: 'line', value: '#DCD6C6', role: 'حدود زخرفية' },
+  { name: 'line-strong', value: '#6B867E', role: 'حدود الحقول — 3:1' },
+  { name: 'accent', value: '#E07A4F', role: 'اللون المميز' },
+  { name: 'accent-strong', value: '#A84E28', role: 'روابط ونص صغير — 4.9:1' },
+  { name: 'primary', value: '#205653', role: 'الزر الأساسي — 7.3:1' },
+];
+
+const darkTokens = [
+  { name: 'canvas', value: '#0A2625', role: 'خلفية الصفحة' },
+  { name: 'surface', value: '#0E302F', role: 'البطاقات' },
+  { name: 'surface-raised', value: '#14403F', role: 'أسطح بارزة' },
+  { name: 'ink', value: '#F4F0E8', role: 'النص — 14:1' },
+  { name: 'ink-muted', value: '#A8C0BC', role: 'نص ثانوي — 8.3:1' },
+  { name: 'line', value: '#1B4A48', role: 'حدود' },
+  { name: 'line-strong', value: '#52877F', role: 'حدود الحقول — 3.9:1' },
+  { name: 'accent', value: '#E07A4F', role: 'مميز — 5.4:1' },
+  { name: 'accent-strong', value: '#F0B295', role: 'روابط — 9.2:1' },
+  { name: 'primary', value: '#E07A4F', role: 'الزر الأساسي — 5.4:1' },
+];
+
+const typeScale = [
+  { token: 'text-7xl', cls: 'text-7xl', size: 'clamp(3.5–6rem)', sampleAr: 'عنوان رئيسي', sampleEn: 'Display' },
+  { token: 'text-6xl', cls: 'text-6xl', size: 'clamp(3–4.25rem)', sampleAr: 'عنوان قسم', sampleEn: 'Heading 1' },
+  { token: 'text-5xl', cls: 'text-5xl', size: 'clamp(2.5–3.25rem)', sampleAr: 'عنوان فرعي', sampleEn: 'Heading 2' },
+  { token: 'text-4xl', cls: 'text-4xl', size: '2.25rem', sampleAr: 'عنوان صغير', sampleEn: 'Heading 3' },
+  { token: 'text-3xl', cls: 'text-3xl', size: '1.875rem', sampleAr: 'عنوان بطاقة', sampleEn: 'Heading 4' },
+  { token: 'text-2xl', cls: 'text-2xl', size: '1.5rem', sampleAr: 'نص بارز', sampleEn: 'Lead' },
+  { token: 'text-xl', cls: 'text-xl', size: '1.25rem', sampleAr: 'نص كبير', sampleEn: 'Large' },
+  { token: 'text-base', cls: 'text-base', size: '1rem', sampleAr: 'نص المتن الأساسي', sampleEn: 'Body' },
+  { token: 'text-sm', cls: 'text-sm', size: '0.875rem', sampleAr: 'نص ثانوي', sampleEn: 'Small' },
+  { token: 'text-xs', cls: 'text-xs', size: '0.75rem', sampleAr: 'تسمية صغيرة', sampleEn: 'Caption' },
+];
+
+const spacing = [
+  { token: 'space-1', value: '4px' },
+  { token: 'space-2', value: '8px' },
+  { token: 'space-3', value: '12px' },
+  { token: 'space-4', value: '16px' },
+  { token: 'space-6', value: '24px' },
+  { token: 'space-8', value: '32px' },
+  { token: 'space-12', value: '48px' },
+  { token: 'space-16', value: '64px' },
+  { token: 'space-24', value: '96px' },
+];
+
+const radii = [
+  { token: 'radius-xs', value: '4px' },
+  { token: 'radius-sm', value: '6px' },
+  { token: 'radius-md', value: '10px' },
+  { token: 'radius-lg', value: '16px' },
+  { token: 'radius-xl', value: '24px' },
+  { token: 'radius-full', value: '999px' },
+];
+
+const shadows = [
+  { token: 'shadow-xs', label: 'xs' },
+  { token: 'shadow-sm', label: 'sm' },
+  { token: 'shadow-md', label: 'md' },
+  { token: 'shadow-lg', label: 'lg' },
+  { token: 'shadow-xl', label: 'xl' },
+];
+
+const breakpoints = [
+  { name: 'xs', min: '480px', use: 'هاتف كبير' },
+  { name: 'sm', min: '640px', use: 'هاتف أفقي' },
+  { name: 'md', min: '768px', use: 'تابلت' },
+  { name: 'lg', min: '1024px', use: 'لابتوب' },
+  { name: 'xl', min: '1280px', use: 'سطح مكتب' },
+  { name: '2xl', min: '1440px', use: 'شاشة واسعة' },
+];
+---
+
+<BaseLayout
+  title="نظام التصميم — أساس المشروع"
+  description="Design system foundation: tokens, typography, spacing, components, light and dark themes."
+  noindex={true}
+>
+  <!-- Preview bar (not the site header) -->
+  <div class="sticky top-0 z-50 border-b border-line bg-canvas/90 backdrop-blur">
+    <div class="container flex h-16 items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <span class="h-2 w-2 rounded-full bg-accent" aria-hidden="true"></span>
+        <p class="text-sm font-medium">نظام التصميم</p>
+        <span class="badge badge-neutral hidden sm:inline-flex">Palette C</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="badge badge-neutral hidden md:inline-flex">Astro · Tailwind v4 · TS</span>
+        <ThemeToggle />
+      </div>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- Intro -->
+    <section class="container section-tight">
+      <div class="grid-layout items-end gap-y-8">
+        <div class="col-span-4 md:col-span-8 lg:col-span-8">
+          <p class="eyebrow">المرحلة 01 · Project Foundation</p>
+          <h1 class="mt-4 text-5xl md:text-6xl">أساس التصميم</h1>
+          <p class="measure mt-6 text-lg text-ink-muted">
+            نظام تصميم مركزي قابل لإعادة الاستخدام: ألوان دلالية للوضعين الفاتح والداكن،
+            سلّم طباعي يدعم العربية والإنجليزية، مسافات وشبكة واستجابة، وأسلوب موحّد للأزرار
+            والأسطح والحقول وحالات التركيز.
+          </p>
+        </div>
+        <div class="col-span-4 md:col-span-8 lg:col-span-4">
+          <div class="card">
+            <p class="eyebrow">مبدأ العمل</p>
+            <p class="mt-3 text-sm text-ink-muted">
+              كل قيمة لونية أو مسافية معرّفة مرة واحدة في
+              <code class="text-ink">tokens.css</code>. المكونات تستهلك أسماء دلالية فقط،
+              لذا تغيير الهوية لاحقًا يحدث في ملف واحد.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 Palette -->
+    <section class="container section-tight">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="eyebrow">01 — الهوية</p>
+          <h2 class="mt-3 text-3xl md:text-4xl">لوحة الألوان</h2>
+        </div>
+        <p class="text-sm text-ink-muted">القيم الخام تُستخدم داخل الـ tokens فقط.</p>
+      </div>
+
+      <div class="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+        {
+          colorGroups[0].items.map((color) => (
+            <div class="card !p-3">
+              <div class="swatch" style={`background-color: var(${color.token})`} aria-hidden="true" />
+              <div class="mt-3 flex items-baseline justify-between gap-2">
+                <p class="text-sm font-medium">{color.name}</p>
+                <code class="text-2xs text-ink-muted">{color.value}</code>
+              </div>
+              <p class="mt-1 text-2xs text-ink-muted">{color.use}</p>
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="mt-10 grid gap-6 lg:grid-cols-2">
+        <div class="card">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xl">Light — semantic</h3>
+            <span class="badge">افتراضي</span>
+          </div>
+          <ul class="mt-4 divide-y divide-line">
+            {
+              lightTokens.map((t) => (
+                <li class="flex items-center gap-3 py-2">
+                  <span class="h-6 w-6 shrink-0 rounded-sm border border-line" style={`background-color: ${t.value}`} aria-hidden="true" />
+                  <code class="text-xs text-ink">{t.name}</code>
+                  <span class="ms-auto text-2xs text-ink-muted">{t.role}</span>
+                  <code class="text-2xs text-ink-subtle">{t.value}</code>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xl">Dark — semantic</h3>
+            <span class="badge badge-neutral">غير معكوس</span>
+          </div>
+          <ul class="mt-4 divide-y divide-line">
+            {
+              darkTokens.map((t) => (
+                <li class="flex items-center gap-3 py-2">
+                  <span class="h-6 w-6 shrink-0 rounded-sm border border-line" style={`background-color: ${t.value}`} aria-hidden="true" />
+                  <code class="text-xs text-ink">{t.name}</code>
+                  <span class="ms-auto text-2xs text-ink-muted">{t.role}</span>
+                  <code class="text-2xs text-ink-subtle">{t.value}</code>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 Typography -->
+    <section class="container section-tight">
+      <p class="eyebrow">02 — الخطوط</p>
+      <h2 class="mt-3 text-3xl md:text-4xl">السلّم الطباعي</h2>
+
+      <div class="mt-8 grid gap-4 md:grid-cols-2">
+        <div class="card">
+          <p class="eyebrow">العربية — واجهة</p>
+          <p class="mt-3 font-arabic text-3xl">IBM Plex Sans Arabic</p>
+          <p class="mt-2 text-sm text-ink-muted">أوزان 400 · 500 · 600 · 700 — خط واجهة محايد وعالي القراءة.</p>
+        </div>
+        <div class="card">
+          <p class="eyebrow">العربية — عناوين</p>
+          <p class="mt-3 text-3xl" style="font-family: var(--font-arabic-display)">Amiri</p>
+          <p class="mt-2 text-sm text-ink-muted">نسخ تحريري يمنح العناوين طابعًا أدبيًا، ويعمل معه الواجهة بسلاسة.</p>
+        </div>
+        <div class="card">
+          <p class="eyebrow">English — UI</p>
+          <p class="mt-3 text-3xl font-semibold">Inter Variable</p>
+          <p class="mt-2 text-sm text-ink-muted">خط متغير: ملف واحد يغطي كل الأوزان ويقلل طلبات الشبكة.</p>
+        </div>
+        <div class="card">
+          <p class="eyebrow">English — Display</p>
+          <p class="mt-3 text-3xl" style="font-family: var(--font-latin-display)">Instrument Serif</p>
+          <p class="mt-2 text-sm text-ink-muted">سيريف تحريري رقيق للعناوين الكبيرة فقط.</p>
+        </div>
+      </div>
+
+      <div class="mt-6 card !p-0 overflow-hidden">
+        <table class="w-full text-start">
+          <caption class="sr-only">عيّنات من سلّم أحجام النص</caption>
+          <thead class="bg-surface-sunken">
+            <tr class="text-2xs uppercase tracking-wider text-ink-muted">
+              <th scope="col" class="p-3 text-start">Token</th>
+              <th scope="col" class="p-3 text-start">Size</th>
+              <th scope="col" class="p-3 text-start">عربي</th>
+              <th scope="col" class="p-3 text-start">Latin</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-line">
+            {
+              typeScale.map((row) => (
+                <tr>
+                  <td class="p-3 align-top"><code class="text-2xs text-ink-muted">{row.token}</code></td>
+                  <td class="p-3 align-top"><code class="text-2xs text-ink-subtle">{row.size}</code></td>
+                  <td class="p-3"><span class={`block ${row.cls} leading-tight`}>{row.sampleAr}</span></td>
+                  <td class="p-3"><span class={`block font-display ${row.cls} leading-tight`}>{row.sampleEn}</span></td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 03 Spacing -->
+    <section class="container section-tight">
+      <p class="eyebrow">03 — المسافات</p>
+      <h2 class="mt-3 text-3xl md:text-4xl">سلّم 4px</h2>
+      <div class="mt-8 card">
+        <ul class="space-y-3">
+          {
+            spacing.map((s) => (
+              <li class="flex items-center gap-4">
+                <code class="w-24 shrink-0 text-xs text-ink-muted">{s.token}</code>
+                <span class="h-2 rounded-full bg-accent" style={`width: var(--${s.token})`} aria-hidden="true" />
+                <code class="ms-auto text-2xs text-ink-subtle">{s.value}</code>
+              </li>
+            ))
+          }
+        </ul>
+        <hr class="divider my-6" />
+        <p class="text-sm text-ink-muted">
+          مسافات الأقسام تستخدم قيمًا متغيرة:
+          <code class="text-ink">space-section</code> و<code class="text-ink">space-section-tight</code>.
+        </p>
+      </div>
+    </section>
+
+    <!-- 04 Radius & shadows -->
+    <section class="container section-tight">
+      <p class="eyebrow">04 — الحواف والظلال</p>
+      <h2 class="mt-3 text-3xl md:text-4xl">نظام الحواف والظلال</h2>
+
+      <div class="mt-8 grid gap-6 lg:grid-cols-2">
+        <div class="card">
+          <h3 class="text-xl">Radius</h3>
+          <div class="mt-5 grid grid-cols-3 gap-3 sm:grid-cols-6">
+            {
+              radii.map((r) => (
+                <div class="text-center">
+                  <div class="mx-auto h-16 w-full border border-line-strong bg-surface-sunken" style={`border-radius: var(--${r.token})`} aria-hidden="true" />
+                  <code class="mt-2 block text-2xs text-ink-muted">{r.value}</code>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="text-xl">Shadow</h3>
+          <div class="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3">
+            {
+              shadows.map((s) => (
+                <div class="rounded-lg bg-surface-raised p-4 text-center" style={`box-shadow: var(--${s.token})`}>
+                  <code class="text-2xs text-ink-muted">{s.label}</code>
+                </div>
+              ))
+            }
+          </div>
+          <p class="mt-4 text-xs text-ink-muted">الظلال مصبوغة بلون Teal وليست سوداء صافية.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 Buttons -->
+    <section class="container section-tight">
+      <p class="eyebrow">05 — الأزرار</p>
+      <h2 class="mt-3 text-3xl md:text-4xl">أنماط الأزرار</h2>
+
+      <div class="mt-8 grid gap-6 lg:grid-cols-2">
+        <div class="card">
+          <h3 class="text-xl">Variants</h3>
+          <div class="mt-5 flex flex-wrap items-center gap-3">
+            <button class="btn btn-primary" type="button">إجراء أساسي</button>
+            <button class="btn btn-secondary" type="button">إجراء ثانوي</button>
+            <button class="btn btn-accent" type="button">مميز</button>
+            <button class="btn btn-ghost" type="button">شفاف</button>
+            <button class="btn btn-primary" type="button" disabled>معطّل</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="text-xl">Sizes</h3>
+          <div class="mt-5 flex flex-wrap items-center gap-3">
+            <button class="btn btn-primary btn-sm" type="button">صغير</button>
+            <button class="btn btn-primary" type="button">متوسط</button>
+            <button class="btn btn-primary btn-lg" type="button">كبير</button>
+            <button class="btn btn-secondary btn-icon" type="button" aria-label="زر أيقونة">
+              <span aria-hidden="true" dir="ltr">↗</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 Surfaces -->
+    <section class="container section-tight">
+      <p class="eyebrow">06 — الأسطح</p>
+      <h2 class="mt-3 text-3xl md:text-4xl">الأسطح والبطاقات</h2>
+
+      <div class="mt-8 grid gap-4 md:grid-cols-3">
+        <div class="card">
+          <span class="badge badge-neutral">card</span>
+          <h3 class="mt-4 text-xl">سطح أساسي</h3>
+          <p class="mt-2 text-sm text-ink-muted">خلفية surface مع حد خفيف وظل صغير.</p>
+        </div>
+        <div class="card card-interactive">
+          <span class="badge">interactive</span>
+          <h3 class="mt-4 text-xl">سطح تفاعلي</h3>
+          <p class="mt-2 text-sm text-ink-muted">يرتفع عند المرور ويظهر حلقة تركيز عند الوصول بالمفتاح.</p>
+          <a href="#focus" class="btn btn-secondary btn-sm mt-4">إجراء داخل البطاقة</a>
+        </div>
+        <div class="surface-raised rounded-lg p-6">
+          <span class="badge badge-solid">raised</span>
+          <h3 class="mt-4 text-xl">سطح بارز</h3>
+          <p class="mt-2 text-sm text-ink-muted">للعناصر العائمة: قوائم، حوارات، تنبيهات.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 Forms -->
+    <section class="container section-tight">
+      <p class="eyebrow">07 — الحقول</p>
+      <h2 class="mt-3 text-3xl md:text-4xl">عناصر الإدخال</h2>
+
+      <form class="mt-8 grid gap-6 md:grid-cols-2" novalidate>
+        <div class="field">
+          <label class="label" for="demo-name">الاسم</label>
+          <input class="input" id="demo-name" name="name" type="text" placeholder="اكتب اسمك" autocomplete="name" />
+          <p class="hint">نص توضيحي أسفل الحقل.</p>
+        </div>
+        <div class="field">
+          <label class="label" for="demo-email">البريد الإلكتروني</label>
+          <input class="input" id="demo-email" name="email" type="email" placeholder="name@example.com" dir="ltr" aria-invalid="true" aria-describedby="demo-email-error" />
+          <p class="hint" id="demo-email-error">مثال على حالة خطأ — الحد بلون Terracotta داكن.</p>
+        </div>
+        <div class="field md:col-span-2">
+          <label class="label" for="demo-message">رسالة</label>
+          <textarea class="textarea" id="demo-message" name="message" rows="3" placeholder="اكتب رسالتك"></textarea>
+        </div>
+        <div class="md:col-span-2">
+          <button class="btn btn-primary" type="submit">إرسال</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- 08 Focus & states -->
+    <section id="focus" class="container section-tight scroll-mt-24">
+      <p class="eyebrow">08 — الحالات</p>
+      <h2 class="mt-3 text-3xl md:text-4xl">التركيز والتفاعل</h2>
+
+      <div class="mt-8 grid gap-6 md:grid-cols-2">
+        <div class="card">
+          <h3 class="text-xl">Focus</h3>
+          <p class="mt-2 text-sm text-ink-muted">
+            حلقة تركيز بسماكة 2px مع هالة بلون Terracotta، ظاهرة دائمًا عند التنقل بلوحة المفاتيح.
+            جرّب الضغط على Tab.
+          </p>
+          <div class="mt-4 flex flex-wrap gap-3">
+            <a href="#focus" class="btn btn-secondary">رابط زر</a>
+            <a href="#focus" class="text-accent-strong underline">رابط نصي</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="text-xl">Badges</h3>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <span class="badge">مميز</span>
+            <span class="badge badge-neutral">محايد</span>
+            <span class="badge badge-solid">صلب</span>
+          </div>
+          <h3 class="mt-6 text-xl">Divider</h3>
+          <hr class="divider mt-3" />
+          <p class="mt-3 text-sm text-ink-muted">خط فاصل بلون line الدلالي.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09 Responsive -->
+    <section class="container section-tight pb-24">
+      <p class="eyebrow">09 — الاستجابة</p>
+      <h2 class="mt-3 text-3xl md:text-4xl">نقاط الكسر والحاويات</h2>
+
+      <div class="mt-8 grid gap-6 lg:grid-cols-2">
+        <div class="card !p-0 overflow-hidden">
+          <table class="w-full">
+            <caption class="sr-only">نقاط الكسر</caption>
+            <thead class="bg-surface-sunken text-2xs uppercase tracking-wider text-ink-muted">
+              <tr>
+                <th scope="col" class="p-3 text-start">Breakpoint</th>
+                <th scope="col" class="p-3 text-start">min-width</th>
+                <th scope="col" class="p-3 text-start">الاستخدام</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-line">
+              {
+                breakpoints.map((b) => (
+                  <tr>
+                    <td class="p-3"><code class="text-xs text-ink">{b.name}</code></td>
+                    <td class="p-3"><code class="text-2xs text-ink-muted">{b.min}</code></td>
+                    <td class="p-3 text-sm text-ink-muted">{b.use}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <h3 class="text-xl">Containers</h3>
+          <ul class="mt-4 space-y-3 text-sm">
+            <li class="flex justify-between gap-4"><code class="text-xs">container</code><span class="text-ink-muted">82rem + gutter متغير</span></li>
+            <li class="flex justify-between gap-4"><code class="text-xs">container-narrow</code><span class="text-ink-muted">72rem</span></li>
+            <li class="flex justify-between gap-4"><code class="text-xs">container-wide</code><span class="text-ink-muted">90rem</span></li>
+            <li class="flex justify-between gap-4"><code class="text-xs">grid-layout</code><span class="text-ink-muted">4 → 8 → 12 عمودًا</span></li>
+            <li class="flex justify-between gap-4"><code class="text-xs">measure</code><span class="text-ink-muted">68ch / 60ch للعربية</span></li>
+          </ul>
+          <p class="mt-4 text-xs text-ink-muted">
+            الجرّب الآن: صغّر النافذة ولاحظ تحول الشبكة والمسافات.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-line">
+    <div class="container flex flex-col gap-2 py-6 text-xs text-ink-muted sm:flex-row sm:items-center sm:justify-between">
+      <p>Project Foundation — صفحة معاينة داخلية، غير مفهرسة.</p>
+      <p>Palette C · Deep Teal / Warm Orange</p>
+    </div>
+  </footer>
+</BaseLayout>
