@@ -147,11 +147,12 @@
 
   .hero-name {
     margin-block-start: var(--space-5);
-    font-family: var(--font-latin-display), var(--font-arabic-display);
-    font-size: clamp(2.75rem, 6.2vw, 5.25rem);
-    font-weight: var(--weight-regular);
-    line-height: 0.94;
-    letter-spacing: var(--tracking-tighter);
+    font-family: var(--font-hero-display), var(--font-arabic-display);
+    font-size: clamp(2.9rem, 6.4vw, 5.5rem);
+    font-weight: var(--weight-bold);
+    font-variation-settings: 'SOFT' 55, 'WONK' 1, 'opsz' 144;
+    line-height: 0.9;
+    letter-spacing: -0.045em;
     color: var(--ink);
     text-wrap: balance;
   }
@@ -178,7 +179,7 @@
   }
 
   .hero-tagline {
-    margin-block-start: var(--space-6);
+    margin-block-start: var(--space-7);
     max-width: 30ch;
     font-family: var(--font-latin-display), var(--font-arabic-display);
     font-size: clamp(1.4rem, 2.1vw, 1.85rem);
@@ -396,7 +397,8 @@
   }
   @media (max-width: 30rem) {
     .hero-name {
-      font-size: clamp(2.4rem, 11.5vw, 3.2rem);
+      font-size: clamp(2.5rem, 12.5vw, 3.4rem);
+      letter-spacing: -0.04em;
     }
     .hero-actions {
       flex-direction: column;
