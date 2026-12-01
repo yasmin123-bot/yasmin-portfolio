@@ -1,40 +1,47 @@
 /* ==========================================================================
    DESIGN TOKENS — single source of truth
-   Palette C · Deep Teal / Warm Orange
+   Tokyo Night · Night Black / Indigo / Royal Purple / Magenta / Neon Pink
    Change brand values here only; components consume semantic tokens.
    ========================================================================== */
 
 /* ---------- 1. Primitives (raw palette, never used directly in components) */
 :root {
-  /* Deep Teal scale */
-  --teal-950: #071d1c;
-  --teal-900: #0a2625;
-  --teal-800: #103b3a; /* Deep Teal   */
-  --teal-700: #164846;
-  --teal-600: #205653; /* Teal        */
-  --teal-500: #2c6a66;
-  --teal-400: #3f7f7a;
+  /* Night scale */
+  --night-950: #06040d;
+  --night-900: #090711; /* Night Black */
+  --night-800: #0c0a1a;
 
-  /* Warm Orange / Terracotta scale */
-  --terracotta-700: #a84e28; /* text-safe on cream */
-  --terracotta-600: #c75f36;
-  --terracotta-500: #e07a4f; /* Terracotta */
-  --terracotta-400: #e9946f;
-  --terracotta-300: #f0b295;
-  --terracotta-100: #f7dccf;
+  /* Deep Indigo scale */
+  --indigo-900: #130f40; /* Deep Indigo */
+  --indigo-800: #1a1450;
+  --indigo-700: #221a63;
 
-  /* Sage scale */
-  --sage-600: #a9bdaf;
-  --sage-500: #c8d6ca; /* Sage */
-  --sage-400: #d9e3db;
-  --sage-300: #e6ece6;
+  /* Royal Purple scale */
+  --purple-700: #4a2170;
+  --purple-600: #5b2a86; /* Royal Purple */
+  --purple-500: #6e35a3;
+  --purple-400: #8a4fc0;
 
-  /* Cream scale */
-  --cream-50: #fbf8f3;
-  --cream-100: #f4f0e8; /* Cream */
-  --cream-200: #ece6d9;
-  --cream-300: #dcd6c6;
+  /* Vivid Magenta scale */
+  --magenta-700: #8e1780;
+  --magenta-600: #a31c92;
+  --magenta-500: #c724b1; /* Vivid Magenta */
+  --magenta-400: #db36c9;
+  --magenta-300: #e847d7;
+
+  /* Neon Pink scale */
+  --pink-500: #ff7ee3; /* Neon Pink */
+  --pink-400: #ffa5ec;
+  --pink-300: #ffc4f3;
+
+  /* Neutrals */
   --white: #ffffff;
+  --lavender-50: #f7f4fb;
+  --lavender-100: #efeaf7;
+  --lavender-200: #e3dbef;
+  --lavender-300: #d9d0e8;
+  --ink-900: #130f40;
+  --ink-700: #5a5470;
 }
 
 /* ---------- 2. Semantic colour — LIGHT (default) */
@@ -42,74 +49,94 @@
 [data-theme='light'] {
   color-scheme: light;
 
-  --canvas: var(--cream-100);
-  --canvas-subtle: var(--cream-50);
-  --surface: var(--cream-50);
+  --canvas: var(--lavender-50);
+  --canvas-subtle: #fbf9fe;
+  --surface: var(--white);
   --surface-raised: var(--white);
-  --surface-sunken: var(--cream-200);
+  --surface-sunken: var(--lavender-100);
 
-  --ink: var(--teal-800);
-  --ink-muted: #466a66; /* 5.26:1 on canvas */
-  --ink-subtle: #5f7f7a;
+  --ink: var(--ink-900); /* 16.48:1 */
+  --ink-muted: var(--ink-700); /* 6.57:1  */
+  --ink-subtle: #7b7490;
 
-  --line: var(--cream-300);
-  --line-strong: #6b867e; /* >= 3:1 on canvas for control boundaries */
+  --line: var(--lavender-300);
+  --line-strong: #8f7ab2; /* 3.45:1 — control boundaries */
 
-  --accent: var(--terracotta-500);
-  --accent-strong: var(--terracotta-700); /* 4.88:1 — links & small text */
-  --accent-soft: var(--terracotta-100);
-  --on-accent: var(--teal-900);
+  --accent: var(--magenta-500); /* fills */
+  --accent-strong: var(--magenta-600); /* 6.15:1 — links & active nav */
+  --accent-soft: rgb(199 36 177 / 0.1);
+  --on-accent: var(--white);
 
-  --primary: var(--teal-600); /* 7.34:1 with cream label */
-  --primary-hover: var(--teal-700);
-  --on-primary: var(--cream-100);
+  --primary: var(--purple-600); /* 9.9:1 with white */
+  --primary-hover: var(--purple-700);
+  --on-primary: var(--white);
 
-  --secondary: var(--sage-500);
-  --on-secondary: var(--teal-800);
+  --secondary: var(--lavender-200);
+  --on-secondary: var(--ink-900);
 
-  --focus: var(--terracotta-700);
-  --focus-ring: rgb(168 78 40 / 0.35);
+  --focus: var(--magenta-600);
+  --focus-ring: rgb(163 28 146 / 0.28);
 
-  --shadow-color: 16 59 58;
-  --overlay: rgb(16 59 58 / 0.45);
+  --shadow-color: 19 15 64;
+  --overlay: rgb(9 7 17 / 0.55);
+
+  /* Header */
+  --header-bg: transparent;
+  --header-bg-scrolled: rgb(251 249 254 / 0.78);
+  --header-border: rgb(91 42 134 / 0.14);
+  --header-shadow: 0 8px 30px rgb(19 15 64 / 0.08);
+  --header-link: var(--ink-900);
+  --header-link-hover: var(--purple-600);
+  --header-active: var(--magenta-600);
+  --header-icon-bg: rgb(19 15 64 / 0.05);
 }
 
 /* ---------- 3. Semantic colour — DARK
-   Not an inversion: the canvas becomes deep teal, terracotta becomes the
-   primary action colour because it reads brighter than on cream. */
+   Not an inversion: Night Black is the canvas, Deep Indigo the surface,
+   magenta brightens so it can carry active states on dark. */
 [data-theme='dark'] {
   color-scheme: dark;
 
-  --canvas: var(--teal-900);
-  --canvas-subtle: #0c2d2c;
-  --surface: #0e302f;
-  --surface-raised: #14403f;
-  --surface-sunken: var(--teal-950);
+  --canvas: var(--night-900);
+  --canvas-subtle: var(--night-950);
+  --surface: var(--indigo-900);
+  --surface-raised: var(--indigo-800);
+  --surface-sunken: var(--night-950);
 
-  --ink: var(--cream-100); /* 14.03:1 */
-  --ink-muted: #a8c0bc; /* 8.3:1  */
-  --ink-subtle: #8fa9a5;
+  --ink: #f5f1fa; /* 17.95:1 */
+  --ink-muted: #a9a0c7; /* 8.13:1  */
+  --ink-subtle: #8b82ab;
 
-  --line: #1b4a48;
-  --line-strong: #52877f;
+  --line: #241a5c;
+  --line-strong: #7259c0; /* 3.72:1 */
 
-  --accent: var(--terracotta-500);
-  --accent-strong: var(--terracotta-300); /* 9.2:1 */
-  --accent-soft: rgb(224 122 79 / 0.14);
-  --on-accent: var(--teal-900);
+  --accent: var(--magenta-500);
+  --accent-strong: var(--magenta-400); /* 5.13:1 — links & active nav */
+  --accent-soft: rgb(199 36 177 / 0.16);
+  --on-accent: var(--white); /* 4.87:1 on Vivid Magenta */
 
-  --primary: var(--terracotta-500); /* 5.37:1 with teal label */
-  --primary-hover: var(--terracotta-400);
-  --on-primary: var(--teal-900);
+  --primary: var(--magenta-500);
+  --primary-hover: var(--magenta-600);
+  --on-primary: var(--white);
 
-  --secondary: var(--teal-600);
-  --on-secondary: var(--cream-100);
+  --secondary: var(--indigo-800);
+  --on-secondary: #f5f1fa;
 
-  --focus: var(--terracotta-300);
-  --focus-ring: rgb(240 178 149 / 0.4);
+  --focus: var(--pink-500); /* 8.9:1 */
+  --focus-ring: rgb(255 126 227 / 0.3);
 
   --shadow-color: 0 0 0;
-  --overlay: rgb(7 29 28 / 0.7);
+  --overlay: rgb(6 4 13 / 0.72);
+
+  /* Header */
+  --header-bg: transparent;
+  --header-bg-scrolled: rgb(9 7 17 / 0.72);
+  --header-border: rgb(199 36 177 / 0.16);
+  --header-shadow: 0 10px 40px rgb(0 0 0 / 0.45);
+  --header-link: #f5f1fa;
+  --header-link-hover: var(--pink-500);
+  --header-active: var(--magenta-400);
+  --header-icon-bg: rgb(255 255 255 / 0.06);
 }
 
 /* ---------- 4. Typography */
@@ -188,7 +215,8 @@
   --gutter: clamp(1.25rem, 4vw, 4rem);
   --grid-gap: clamp(1rem, 2vw, 1.75rem);
   --grid-columns: 12;
-  --header-height: 4rem;
+  --header-height: 4.5rem;
+  --header-height-lg: 5.25rem;
   --measure: 68ch; /* comfortable reading width */
   --measure-ar: 60ch; /* Arabic needs a slightly narrower measure */
 }
@@ -204,7 +232,7 @@
   --radius-full: 9999px;
 }
 
-/* ---------- 8. Shadows — tinted with the brand teal, never pure black */
+/* ---------- 8. Shadows — tinted with indigo, never pure black in light mode */
 :root {
   --shadow-xs: 0 1px 2px rgb(var(--shadow-color) / 0.06);
   --shadow-sm: 0 1px 3px rgb(var(--shadow-color) / 0.08), 0 1px 2px rgb(var(--shadow-color) / 0.04);
@@ -212,6 +240,8 @@
   --shadow-lg: 0 12px 32px rgb(var(--shadow-color) / 0.1), 0 4px 8px rgb(var(--shadow-color) / 0.05);
   --shadow-xl: 0 24px 64px rgb(var(--shadow-color) / 0.14), 0 8px 16px rgb(var(--shadow-color) / 0.06);
   --shadow-inset: inset 0 1px 2px rgb(var(--shadow-color) / 0.06);
+  --shadow-glow-magenta: 0 0 24px rgb(199 36 177 / 0.35);
+  --shadow-glow-pink: 0 0 18px rgb(255 126 227 / 0.45);
 }
 
 /* ---------- 9. Motion */
@@ -269,6 +299,12 @@
   --color-on-secondary: var(--on-secondary);
 
   --color-focus: var(--focus);
+
+  --color-night: var(--night-900);
+  --color-indigo: var(--indigo-900);
+  --color-purple: var(--purple-600);
+  --color-magenta: var(--magenta-500);
+  --color-pink: var(--pink-500);
 
   --font-sans: var(--font-latin);
   --font-display: var(--font-latin-display);

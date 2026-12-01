@@ -1,0 +1,37 @@
+---
+import { navItems } from '../../i18n/ui';
+
+interface Props {
+  current?: string;
+  variant?: 'desktop' | 'mobile';
+  lang?: 'ar' | 'en';
+}
+
+const { current = 'home', variant = 'desktop', lang = 'ar' } = Astro.props;
+const isMobile = variant === 'mobile';
+---
+
+<ul class={isMobile ? 'mobile-nav' : 'nav-list'}>
+  {
+    navItems.map((item, index) => (
+      <li>
+        <a
+          href={item.href}
+          class:list={[isMobile ? 'mobile-nav-link' : 'nav-link', item.id === current && 'is-active']}
+          data-nav-link
+          data-nav-id={item.id}
+          data-label-ar={item.ar}
+          data-label-en={item.en}
+          aria-current={item.id === current ? 'page' : undefined}
+        >
+          {isMobile && (
+            <span class="mobile-nav-index" aria-hidden="true">
+              {String(index + 1).padStart(2, '0')}
+            </span>
+          )}
+          <span data-label-text>{lang === 'ar' ? item.ar : item.en}</span>
+        </a>
+      </li>
+    ))
+  }
+</ul>

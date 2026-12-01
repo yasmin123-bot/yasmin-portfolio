@@ -152,9 +152,15 @@
 
   @media (prefers-contrast: more) {
     :root {
-      --line: var(--teal-500);
-      --line-strong: var(--teal-700);
-      --ink-muted: var(--teal-800);
+      --line: var(--purple-400);
+      --line-strong: var(--purple-600);
+      --ink-muted: var(--ink-900);
+    }
+
+    [data-theme='dark'] {
+      --line: var(--purple-400);
+      --line-strong: var(--pink-500);
+      --ink-muted: #d9d2ea;
     }
   }
 

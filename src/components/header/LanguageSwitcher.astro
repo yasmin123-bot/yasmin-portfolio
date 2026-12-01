@@ -1,0 +1,38 @@
+---
+import { ui, defaultLang } from '../../i18n/ui';
+
+interface Props {
+  lang?: keyof typeof ui;
+  compact?: boolean;
+}
+
+const { lang = defaultLang, compact = false } = Astro.props;
+---
+
+<div
+  class="lang-switch"
+  role="group"
+  aria-label={ui[lang].language}
+  data-aria-ar={ui.ar.language}
+  data-aria-en={ui.en.language}
+  data-lang-switch
+>
+  <button
+    type="button"
+    class="lang-option"
+    data-lang-option="ar"
+    aria-pressed={lang === 'ar' ? 'true' : 'false'}
+    lang="ar"
+  >
+    AR
+  </button>
+  <button
+    type="button"
+    class="lang-option"
+    data-lang-option="en"
+    aria-pressed={lang === 'en' ? 'true' : 'false'}
+    lang="en"
+  >
+    EN
+  </button>
+</div>

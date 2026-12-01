@@ -259,7 +259,7 @@
 
   .input[aria-invalid='true'],
   .textarea[aria-invalid='true'] {
-    border-color: var(--terracotta-700);
+    border-color: var(--accent-strong);
   }
 
   /* ---------- Badges & labels ---------- */

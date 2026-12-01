@@ -1,0 +1,21 @@
+---
+import { ui, defaultLang } from '../../i18n/ui';
+
+interface Props {
+  href?: string;
+  lang?: keyof typeof ui;
+}
+
+const { href = '/', lang = defaultLang } = Astro.props;
+---
+
+<a
+  href={href}
+  class="brand"
+  aria-label={ui[lang].brandHome}
+  data-aria-ar={ui.ar.brandHome}
+  data-aria-en={ui.en.brandHome}
+>
+  <span class="brand-mark" aria-hidden="true">Y</span>
+  <span class="brand-dot" aria-hidden="true"></span>
+</a>

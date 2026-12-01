@@ -47,5 +47,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://yasmin.dev'
   <body>
     <a class="skip-link" href="#main">تجاوز إلى المحتوى الرئيسي</a>
     <slot />
+    <script>
+      import '../scripts/theme';
+    </script>
   </body>
 </html>

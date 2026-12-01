@@ -30,7 +30,7 @@ function readBlock(selector) {
   return map;
 }
 
-const primitives = readBlock(':root {\n  /* Deep Teal scale */');
+const primitives = readBlock(':root {\n  /* Night scale */');
 const light = { ...readBlock(':root,\n[data-theme=\'light\'] {') };
 const dark = readBlock("[data-theme='dark'] {");
 
