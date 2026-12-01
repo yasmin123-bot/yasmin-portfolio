@@ -44,6 +44,16 @@
   --ink-700: #5a5470;
 }
 
+/* ---------- 1b. Night panel — a surface that stays dark in both themes
+   Used by sections that carry their own dark composition (About now, and
+   later sections). Text on it never follows the page theme. */
+:root {
+  --panel-canvas: #090711;
+  --panel-ink: #f5f1fa;
+  --panel-ink-muted: #c9c0e4;
+  --panel-accent: #ff9dec;
+}
+
 /* ---------- 2. Semantic colour — LIGHT (default) */
 :root,
 [data-theme='light'] {
@@ -307,6 +317,11 @@
   --color-purple: var(--purple-600);
   --color-magenta: var(--magenta-500);
   --color-pink: var(--pink-500);
+
+  --color-panel: var(--panel-canvas);
+  --color-panel-ink: var(--panel-ink);
+  --color-panel-ink-muted: var(--panel-ink-muted);
+  --color-panel-accent: var(--panel-accent);
 
   --font-sans: var(--font-latin);
   --font-display: var(--font-latin-display);

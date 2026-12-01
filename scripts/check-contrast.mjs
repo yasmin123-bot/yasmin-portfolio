@@ -33,6 +33,7 @@ function readBlock(selector) {
 const primitives = readBlock(':root {\n  /* Night scale */');
 const light = { ...readBlock(':root,\n[data-theme=\'light\'] {') };
 const dark = readBlock("[data-theme='dark'] {");
+const panel = readBlock(':root {\n  --panel-canvas');
 
 /** Resolve var(--token) chains down to a hex colour. */
 function resolve(map, value, depth = 0) {
@@ -111,4 +112,30 @@ for (const [theme, map] of [
     console.error(`\n${failures} contrast failure(s) in ${theme} theme.`);
     process.exitCode = 1;
   }
+}
+
+/* The night panel keeps one palette in both themes, so it is audited once. */
+const panelPairs = [
+  ['--panel-ink', '--panel-canvas', 4.5, 'panel body text'],
+  ['--panel-ink-muted', '--panel-canvas', 4.5, 'panel muted text'],
+  ['--panel-accent', '--panel-canvas', 4.5, 'panel accent text'],
+  ['--pink-400', '--panel-canvas', 4.5, 'panel gradient start'],
+  ['--purple-400', '--panel-canvas', 3, 'panel gradient end (large text)'],
+  ['--on-accent', '--accent', 4.5, 'panel button label'],
+];
+
+const panelMap = { ...panel, ...dark };
+const panelValue = (key) => panelMap[key] ?? primitives[key] ?? '';
+let panelFailures = 0;
+console.log('\nNIGHT PANEL');
+console.log('─'.repeat(74));
+for (const [fg, bg, min, label] of panelPairs) {
+  const ratio = contrast(resolve(panelMap, panelValue(fg)), resolve(panelMap, panelValue(bg)));
+  const pass = ratio >= min;
+  if (!pass) panelFailures += 1;
+  console.log(`${pass ? 'PASS' : 'FAIL'}  ${ratio.toFixed(2).padStart(5)}:1  (min ${min})  ${label}`);
+}
+if (panelFailures > 0) {
+  console.error(`\n${panelFailures} contrast failure(s) in the night panel.`);
+  process.exitCode = 1;
 }
