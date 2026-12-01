@@ -143,7 +143,7 @@
 :root {
   --font-latin: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-latin-display: 'Instrument Serif', ui-serif, Georgia, serif;
-  --font-hero-display: 'Fraunces Variable', ui-serif, Georgia, serif;
+  --font-hero-display: 'Bagel Fat One', ui-rounded, 'Arial Rounded MT Bold', sans-serif;
   --font-arabic: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
   --font-arabic-display: 'Amiri', 'Times New Roman', serif;
   --font-mono: ui-monospace, 'SFMono-Regular', 'JetBrains Mono', Menlo, monospace;
