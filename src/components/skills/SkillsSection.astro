@@ -1,0 +1,127 @@
+---
+import { skillsCopy } from '../../i18n/skills';
+import { defaultLang, type Lang } from '../../i18n/ui';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = defaultLang } = Astro.props;
+const copy = skillsCopy[lang];
+const ar = skillsCopy.ar;
+const en = skillsCopy.en;
+const iconNames = ['code', 'web', 'design', 'git', 'deploy', 'database'] as const;
+---
+
+<section id="skills" class="skills" aria-labelledby="skills-title" data-skills>
+  <div class="container">
+    <div class="skills-panel">
+      <div class="skills-atmosphere skills-atmosphere--one" aria-hidden="true"></div>
+      <div class="skills-atmosphere skills-atmosphere--two" aria-hidden="true"></div>
+
+      <div class="skills-heading-grid">
+        <div class="skills-copy">
+          <p class="skills-eyebrow" data-reveal style="--step: 0">
+            <span class="skills-badge" data-label-ar={ar.eyebrow} data-label-en={en.eyebrow}>{copy.eyebrow}</span>
+            <span class="skills-eyebrow-rule" aria-hidden="true"></span>
+          </p>
+
+          <h2 id="skills-title" class="skills-title" data-reveal style="--step: 1">
+            <span lang="en" dir="ltr" data-label-ar={ar.titleLead} data-label-en={en.titleLead}>{copy.titleLead}</span>
+            <span class="skills-title-accent" lang="en" dir="ltr" data-label-ar={ar.titleAccent} data-label-en={en.titleAccent}>{copy.titleAccent}</span>
+            <span class="skills-title-spark" aria-hidden="true">✳</span>
+          </h2>
+
+          <p class="skills-tagline" data-reveal style="--step: 2">
+            <span data-label-ar={ar.tagline} data-label-en={en.tagline}>{copy.tagline}</span>
+          </p>
+          <p class="skills-intro" data-reveal style="--step: 3">
+            <span data-label-ar={ar.intro} data-label-en={en.intro}>{copy.intro}</span>
+          </p>
+        </div>
+
+        <div class="skills-visual" data-reveal style="--step: 2">
+          <svg
+            class="skills-illustration"
+            viewBox="0 0 500 330"
+            fill="none"
+            role="img"
+            aria-label={copy.visualLabel}
+            data-aria-ar={ar.visualLabel}
+            data-aria-en={en.visualLabel}
+          >
+            <defs>
+              <linearGradient id="skills-orbit" x1="38" y1="221" x2="463" y2="92" gradientUnits="userSpaceOnUse">
+                <stop stop-color="var(--purple-400)" stop-opacity="0" />
+                <stop offset=".48" stop-color="var(--pink-400)" stop-opacity=".8" />
+                <stop offset="1" stop-color="var(--magenta-500)" stop-opacity="0" />
+              </linearGradient>
+              <linearGradient id="skills-device" x1="139" y1="75" x2="358" y2="247" gradientUnits="userSpaceOnUse">
+                <stop stop-color="var(--purple-500)" />
+                <stop offset="1" stop-color="var(--indigo-900)" />
+              </linearGradient>
+              <linearGradient id="skills-screen" x1="167" y1="99" x2="329" y2="208" gradientUnits="userSpaceOnUse">
+                <stop stop-color="var(--indigo-700)" />
+                <stop offset="1" stop-color="var(--night-950)" />
+              </linearGradient>
+            </defs>
+            <ellipse cx="250" cy="181" rx="204" ry="105" transform="rotate(-14 250 181)" stroke="url(#skills-orbit)" stroke-width="1.4" />
+            <ellipse cx="250" cy="181" rx="167" ry="127" transform="rotate(23 250 181)" stroke="url(#skills-orbit)" stroke-opacity=".52" stroke-dasharray="2 9" />
+            <circle cx="80" cy="148" r="4" fill="var(--pink-400)" />
+            <circle cx="420" cy="202" r="3" fill="var(--purple-400)" />
+            <path d="M145 78a12 12 0 0 1 12-12h186a12 12 0 0 1 12 12v130H145V78Z" fill="url(#skills-device)" stroke="rgb(255 255 255 / .3)" stroke-width="1.2" />
+            <rect x="158" y="80" width="184" height="113" rx="6" fill="url(#skills-screen)" stroke="rgb(255 255 255 / .1)" />
+            <circle cx="250" cy="75" r="1.8" fill="var(--pink-300)" />
+            <path d="m216 126-15 13 15 13M284 126l15 13-15 13m-18-34-10 42" stroke="var(--pink-400)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M128 207h244l-18 23H147l-19-23Z" fill="url(#skills-device)" stroke="rgb(255 255 255 / .25)" stroke-width="1.2" />
+            <path d="M207 212h86l-5 8h-76l-5-8Z" fill="rgb(255 255 255 / .17)" />
+            <rect x="71" y="78" width="49" height="49" rx="15" fill="rgb(19 15 64 / .72)" stroke="rgb(255 255 255 / .16)" />
+            <path d="m91 92-9 10 9 10m9-20 9 10-9 10" stroke="var(--pink-400)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <rect x="380" y="99" width="55" height="55" rx="17" fill="rgb(19 15 64 / .75)" stroke="rgb(255 255 255 / .16)" />
+            <path d="M398 126h19m-9.5-9.5v19" stroke="var(--purple-400)" stroke-width="2" stroke-linecap="round" />
+            <path d="M250 39v11m0 174v11m-173-54h11m324 0h11" stroke="var(--pink-300)" stroke-width="1.5" stroke-linecap="round" opacity=".8" />
+            <circle cx="250" cy="39" r="2" fill="var(--pink-300)" />
+          </svg>
+        </div>
+      </div>
+
+      <ul
+        class="skills-grid"
+        aria-label={lang === 'ar' ? 'المهارات' : 'Skills'}
+        data-aria-ar="المهارات"
+        data-aria-en="Skills"
+      >
+        {
+          copy.cards.map((card, index) => (
+            <li class={`skill-card skill-card--${iconNames[index]}`} data-reveal style={`--step: ${3 + index}`}>
+              <div class="skill-card-top">
+                <span class="skill-icon" aria-hidden="true">
+                  {iconNames[index] === 'code' && <svg viewBox="0 0 24 24" fill="none"><path d="m8.5 7-5 5 5 5m7-10 5 5-5 5m-2-14-3 18" /></svg>}
+                  {iconNames[index] === 'web' && <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="3" /><path d="M3 9h18m-13 4-2 2 2 2m5-4 2 2-2 2" /></svg>}
+                  {iconNames[index] === 'design' && <svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="3.5" width="17" height="17" rx="4" /><path d="M8 8h8M8 12h5m-5 4h8" /><circle cx="16.5" cy="12" r="1" /></svg>}
+                  {iconNames[index] === 'git' && <svg viewBox="0 0 24 24" fill="none"><circle cx="7" cy="5" r="2" /><circle cx="7" cy="19" r="2" /><circle cx="17" cy="7" r="2" /><path d="M7 7v10m2-12c4 0 8 1 8 4v-1" /></svg>}
+                  {iconNames[index] === 'deploy' && <svg viewBox="0 0 24 24" fill="none"><path d="M12 4 21 20H3L12 4Z" stroke-linejoin="round" /><path d="M12 13v3m0-6v.2" /></svg>}
+                  {iconNames[index] === 'database' && <svg viewBox="0 0 24 24" fill="none"><ellipse cx="12" cy="5.5" rx="8" ry="3" /><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" /></svg>}
+                </span>
+                <span class="skill-card-index" aria-hidden="true">0{index + 1}</span>
+              </div>
+              <h3 class="skill-card-title" data-label-ar={ar.cards[index].title} data-label-en={en.cards[index].title}>{card.title}</h3>
+              <ul
+                class="skill-tags"
+                aria-label={lang === 'ar' ? ar.cards[index].title : en.cards[index].title}
+                data-aria-ar={ar.cards[index].title}
+                data-aria-en={en.cards[index].title}
+              >
+                {card.items.map((item) => <li lang="en" dir="ltr">{item}</li>)}
+              </ul>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../../scripts/skills';
+</script>
