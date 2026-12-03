@@ -1,0 +1,254 @@
+---
+import { aboutCopy } from '../../i18n/about';
+import { defaultLang, type Lang } from '../../i18n/ui';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = defaultLang } = Astro.props;
+const copy = aboutCopy[lang];
+const ar = aboutCopy.ar;
+const en = aboutCopy.en;
+
+const cardIcons = ['cap', 'code', 'bulb'] as const;
+---
+
+<section id="about" class="about" aria-labelledby="about-title" data-about>
+  <div class="container">
+    <div class="about-panel">
+      <div class="about-glow" aria-hidden="true"></div>
+
+      <div class="about-inner">
+        <div class="about-copy">
+          <p class="about-eyebrow" data-reveal style="--step: 0">
+            <span class="about-badge" data-label-ar={ar.eyebrow} data-label-en={en.eyebrow}>
+              {copy.eyebrow}
+            </span>
+            <span class="about-eyebrow-rule" aria-hidden="true"></span>
+          </p>
+
+          <h2 id="about-title" class="about-title" data-reveal style="--step: 1">
+            <span class="about-title-lead" data-label-ar={ar.titleLead} data-label-en={en.titleLead}>
+              {copy.titleLead}
+            </span>
+            <span
+              class="about-title-accent"
+              data-label-ar={ar.titleAccent}
+              data-label-en={en.titleAccent}>{copy.titleAccent}</span
+            >
+            <svg
+              class="about-title-spark"
+              width="30"
+              height="26"
+              viewBox="0 0 30 26"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.6"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M4 22 12 12"></path>
+              <path d="M12 24 18 16"></path>
+              <path d="M20 25 25 20"></path>
+            </svg>
+          </h2>
+
+          <p class="about-tagline" data-reveal style="--step: 2">
+            <span data-label-ar={ar.tagline} data-label-en={en.tagline}>{copy.tagline}</span>
+          </p>
+
+          <p class="about-bio" data-reveal style="--step: 3">
+            <span data-label-ar={ar.bio} data-label-en={en.bio}>{copy.bio}</span>
+          </p>
+
+          <ul class="about-cards">
+            {
+              copy.cards.map((card, index) => (
+                <li class="about-card" data-reveal style={`--step: ${4 + index}`}>
+                  <span class="about-card-icon" aria-hidden="true">
+                    {cardIcons[index] === 'cap' && (
+                      <svg
+                        width="26"
+                        height="26"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path d="M12 4 2.5 8.5 12 13l9.5-4.5L12 4Z" />
+                        <path d="M6 10.6v4.6c0 1.9 2.7 3.3 6 3.3s6-1.4 6-3.3v-4.6" />
+                        <path d="M21.5 8.5v5.2" />
+                      </svg>
+                    )}
+                    {cardIcons[index] === 'code' && (
+                      <svg
+                        width="26"
+                        height="26"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path d="m8.5 8.5-4 3.5 4 3.5" />
+                        <path d="m15.5 8.5 4 3.5-4 3.5" />
+                        <path d="m13.4 5.6-2.8 12.8" />
+                      </svg>
+                    )}
+                    {cardIcons[index] === 'bulb' && (
+                      <svg
+                        width="26"
+                        height="26"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path d="M9.2 17.5h5.6" />
+                        <path d="M10 20.5h4" />
+                        <path d="M12 3.5a5.6 5.6 0 0 0-3.3 10.1c.5.4.8 1 .8 1.6v.3h5v-.3c0-.6.3-1.2.8-1.6A5.6 5.6 0 0 0 12 3.5Z" />
+                      </svg>
+                    )}
+                  </span>
+                  <h3
+                    class="about-card-title"
+                    data-label-ar={ar.cards[index].title}
+                    data-label-en={en.cards[index].title}
+                  >
+                    {card.title}
+                  </h3>
+                  <p
+                    class="about-card-caption"
+                    data-label-ar={ar.cards[index].caption}
+                    data-label-en={en.cards[index].caption}
+                  >
+                    {card.caption}
+                  </p>
+                </li>
+              ))
+            }
+          </ul>
+
+          <div class="about-cta" data-reveal style="--step: 7">
+            <a
+              class="btn btn-primary btn-lg about-btn"
+              href="#projects"
+              aria-label={copy.ctaAria}
+              data-aria-ar={ar.ctaAria}
+              data-aria-en={en.ctaAria}
+            >
+              <span data-label-ar={ar.cta} data-label-en={en.cta}>{copy.cta}</span>
+              <svg
+                class="about-btn-icon"
+                width="16"
+                height="16"
+                viewBox="0 0 16 16"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M3 8h10M9 4l4 4-4 4"></path>
+              </svg>
+            </a>
+            <span class="about-cta-rule" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <div class="about-visual" data-reveal style="--step: 3">
+          <p class="sr-only" data-label-ar={ar.visualLabel} data-label-en={en.visualLabel}>
+            {copy.visualLabel}
+          </p>
+
+          <div class="about-scene" aria-hidden="true">
+            <svg class="about-orbits" viewBox="0 0 520 460" fill="none" preserveAspectRatio="none">
+              <path
+                d="M28 300C90 196 236 150 372 196c64 22 112 66 124 118"
+                stroke="url(#about-orbit-a)"
+                stroke-width="1.4"
+              ></path>
+              <path
+                d="M60 372c96 34 268 40 372-6"
+                stroke="url(#about-orbit-b)"
+                stroke-width="1"
+                stroke-dasharray="3 7"
+              ></path>
+              <defs>
+                <linearGradient id="about-orbit-a" x1="28" y1="300" x2="496" y2="314">
+                  <stop offset="0" stop-color="#c724b1" stop-opacity="0"></stop>
+                  <stop offset="0.45" stop-color="#ff7ee3" stop-opacity="0.85"></stop>
+                  <stop offset="1" stop-color="#8a4fc0" stop-opacity="0.1"></stop>
+                </linearGradient>
+                <linearGradient id="about-orbit-b" x1="60" y1="372" x2="432" y2="366">
+                  <stop offset="0" stop-color="#8a4fc0" stop-opacity="0"></stop>
+                  <stop offset="0.5" stop-color="#a9a0c7" stop-opacity="0.5"></stop>
+                  <stop offset="1" stop-color="#c724b1" stop-opacity="0"></stop>
+                </linearGradient>
+              </defs>
+            </svg>
+
+            <span class="about-spark about-spark--a"></span>
+            <span class="about-spark about-spark--b"></span>
+            <span class="about-spark about-spark--c"></span>
+
+            <div class="about-chip about-chip--globe">
+              <svg
+                width="30"
+                height="30"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.3"
+                stroke-linecap="round"
+              >
+                <circle cx="12" cy="12" r="8.4" />
+                <ellipse cx="12" cy="12" rx="3.6" ry="8.4" />
+                <path d="M3.9 9h16.2M3.9 15h16.2" />
+              </svg>
+            </div>
+
+            <div class="about-chip about-chip--code">
+              <span class="about-chip-bar"></span>
+              <span class="about-chip-line about-chip-line--long"></span>
+              <span class="about-chip-line"></span>
+              <span class="about-chip-line about-chip-line--short"></span>
+            </div>
+
+            <div class="about-chip about-chip--cursor">
+              <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M6.4 3.2 18 11.6c.8.6.5 1.9-.5 2l-4.6.5 2.6 5.2c.3.6 0 1.3-.6 1.6l-1.4.7c-.6.3-1.3 0-1.6-.6l-2.5-5.2-3.2 3.2c-.6.6-1.7.2-1.7-.7V4.3c0-.9 1-1.5 1.9-1.1Z"
+                  fill-opacity="0.9"
+                />
+              </svg>
+            </div>
+
+            <div class="about-laptop">
+              <div class="about-laptop-lid">
+                <div class="about-laptop-screen">
+                  <span class="about-laptop-code">&lt;/&gt;</span>
+                </div>
+              </div>
+              <div class="about-laptop-base">
+                <span class="about-laptop-keys"></span>
+                <span class="about-laptop-pad"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../../scripts/about';
+</script>

@@ -1,0 +1,26 @@
+# build output
+dist/
+.output/
+.astro/
+
+# dependencies
+node_modules/
+.pnpm-store/
+
+# logs & env
+npm-debug.log*
+pnpm-debug.log*
+.env
+.env.*
+!.env.example
+
+# os / editor
+.DS_Store
+.vscode/
+.idea/
+
+# local tooling
+shot.mjs
+mshot.mjs
+og.mjs
+*.local

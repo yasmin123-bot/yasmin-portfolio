@@ -1,0 +1,76 @@
+---
+import Logo from './Logo.astro';
+import NavLinks from './NavLinks.astro';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+import ThemeToggle from './ThemeToggle.astro';
+import MobileMenu from './MobileMenu.astro';
+import { ui, defaultLang } from '../../i18n/ui';
+
+interface Props {
+  current?: string;
+  lang?: keyof typeof ui;
+}
+
+const { current = 'home', lang = defaultLang } = Astro.props;
+---
+
+<header class="site-header" data-site-header data-scrolled="false">
+  <div class="header-inner">
+    <Logo lang={lang} />
+
+    <nav class="nav" aria-label={ui[lang].primaryNav} data-aria-ar={ui.ar.primaryNav} data-aria-en={ui.en.primaryNav}>
+      <NavLinks current={current} lang={lang} />
+    </nav>
+
+    <div class="header-actions">
+      <LanguageSwitcher lang={lang} />
+      <ThemeToggle lang={lang} />
+
+      <button
+        type="button"
+        class="icon-btn menu-btn"
+        data-menu-toggle
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label={ui[lang].openMenu}
+        data-open-label-ar={ui.ar.openMenu}
+        data-open-label-en={ui.en.openMenu}
+        data-close-label-ar={ui.ar.closeMenu}
+        data-close-label-en={ui.en.closeMenu}
+      >
+        <svg
+          class="menu-icon-open"
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M3 7h18M3 12h18M3 17h12"></path>
+        </svg>
+        <svg
+          class="menu-icon-close"
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M6 6l12 12M18 6L6 18"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<MobileMenu current={current} lang={lang} />
+
+<script>
+  import '../../scripts/header';
+</script>
